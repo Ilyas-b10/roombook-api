@@ -1,0 +1,3 @@
+# mvnw est un script shell : il doit garder des fins de ligne Linux, même cloné sous Windows
+mvnw text eol=lf
+*.cmd text eol=crlf
