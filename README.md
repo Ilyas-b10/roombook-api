@@ -11,3 +11,7 @@ sur le même créneau, ni au-delà de sa capacité.
 ## Lancer
 
     java -jar target/roombook-api-1.0.0-SNAPSHOT.jar
+
+## Intégration continue
+
+Le workflow `.github/workflows/ci.yml` construit et teste le projet à chaque push et pull request.
