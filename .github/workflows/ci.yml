@@ -3,6 +3,7 @@ name: CI RoomBook
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -106,3 +107,23 @@ jobs:
           tags: |
             ${{ vars.DOCKERHUB_USERNAME }}/roombook-api:${{ github.sha }}
             ${{ vars.DOCKERHUB_USERNAME }}/roombook-api:latest
+
+  release:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Récupérer le JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: app
+      - name: Publier la release GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "${{ github.ref_name }}" roombook-api-*.jar
+          --repo "${{ github.repository }}"
+          --title "RoomBook ${{ github.ref_name }}"
+          --generate-notes
